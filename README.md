@@ -1,9 +1,8 @@
 # Triton MLIR Experiments
 
-This directory is now intended to be its own Git repo. It contains a small
-learning playground for tracing Triton from Python kernels into TTIR, TTGIR,
-LLVM IR, and PTX, plus a few CUDA runtime samples that correlate the generated
-artifacts with real execution.
+This repo contains a small learning playground for tracing Triton from Python
+kernels into TTIR, TTGIR, LLVM IR, and PTX, plus a few CUDA runtime samples
+that correlate the generated artifacts with real execution.
 
 The current examples were validated on an RTX 3080 class target (`cuda:86:32`).
 

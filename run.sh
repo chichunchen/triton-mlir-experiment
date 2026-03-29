@@ -1,17 +1,16 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
-set -euo pipefail
+set -eu
 
-ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-if [[ -f "$ROOT/.triton-experiments.env" ]]; then
-  # shellcheck disable=SC1091
-  source "$ROOT/.triton-experiments.env"
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -f "$ROOT/.triton-experiments.env" ]; then
+  . "$ROOT/.triton-experiments.env"
 fi
 
 VENV_DIR="${VENV_DIR:-$ROOT/.venv}"
 PYTHON="$VENV_DIR/bin/python"
 
-if [[ ! -x "$PYTHON" ]]; then
+if [ ! -x "$PYTHON" ]; then
   echo "missing virtualenv at $VENV_DIR; run ./setup.sh first" >&2
   exit 1
 fi

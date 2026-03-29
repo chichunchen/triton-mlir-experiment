@@ -1,8 +1,8 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
-set -euo pipefail
+set -eu
 
-ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 VENV_DIR="$ROOT/.venv"
 TRITON_SRC=""
 TRITON_HOME_DIR="$ROOT"
@@ -25,7 +25,7 @@ Options:
 EOF
 }
 
-while [[ $# -gt 0 ]]; do
+while [ "$#" -gt 0 ]; do
   case "$1" in
     --triton-src)
       TRITON_SRC="$2"
@@ -60,24 +60,24 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-source "$ROOT/triton.version"
+. "$ROOT/triton.version"
 
-if [[ -z "$TRITON_SRC" ]]; then
+if [ -z "$TRITON_SRC" ]; then
   TRITON_SRC="$ROOT/.vendor/triton"
 fi
 
 mkdir -p "$(dirname "$TRITON_SRC")"
 
-if [[ ! -e "$TRITON_SRC" ]]; then
+if [ ! -e "$TRITON_SRC" ]; then
   git clone "$TRITON_REPOSITORY" "$TRITON_SRC"
 fi
 
-if [[ "$PIN_VENDOR_TRITON" -eq 1 && -d "$TRITON_SRC/.git" ]]; then
+if [ "$PIN_VENDOR_TRITON" -eq 1 ] && [ -d "$TRITON_SRC/.git" ]; then
   git -C "$TRITON_SRC" fetch --depth 1 origin "$TRITON_REF"
   git -C "$TRITON_SRC" checkout "$TRITON_REF"
 fi
 
-if [[ ! -f "$TRITON_SRC/python/requirements.txt" ]]; then
+if [ ! -f "$TRITON_SRC/python/requirements.txt" ]; then
   echo "expected Triton checkout at $TRITON_SRC" >&2
   exit 1
 fi
@@ -87,7 +87,7 @@ python3 -m venv "$VENV_DIR"
 TRITON_HOME="$TRITON_HOME_DIR" MAX_JOBS="$MAX_JOBS" "$VENV_DIR/bin/pip" install --no-build-isolation -e "$TRITON_SRC"
 "$VENV_DIR/bin/pip" install -e "$ROOT"
 
-if [[ "$SKIP_TORCH" -eq 0 ]]; then
+if [ "$SKIP_TORCH" -eq 0 ]; then
   "$VENV_DIR/bin/pip" install torch --index-url "$TORCH_INDEX_URL"
 fi
 
