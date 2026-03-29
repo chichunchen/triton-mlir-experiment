@@ -1,0 +1,8 @@
+.venv/
+.vendor/
+.triton/
+.triton-experiments.env
+artifacts/
+__pycache__/
+*.py[cod]
+.pytest_cache/

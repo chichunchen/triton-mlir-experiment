@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triton-mlir-experiments"
+version = "0.1.0"
+description = "Standalone Triton MLIR lowering experiments and runtime samples."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+triton-mlir-dump-pipeline = "triton_mlir_experiments.dump_pipeline:main"
+triton-mlir-lower-ttgir = "triton_mlir_experiments.lower_ttgir:main"
+triton-mlir-run-all = "triton_mlir_experiments.run_all:main"
+triton-mlir-run-matmul-tile = "triton_mlir_experiments.run_matmul_tile:main"
+triton-mlir-run-tiled-gemm = "triton_mlir_experiments.run_tiled_gemm:main"
+triton-mlir-run-vec-add = "triton_mlir_experiments.run_vec_add:main"
+
+[tool.setuptools]
+packages = ["triton_mlir_experiments"]
+
